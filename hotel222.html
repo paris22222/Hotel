@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZURA — Отель & Курорт</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f5f0;--ocean:#006d77;--ocean2:#83c5be;--sand:#e8d5b7;--dark:#1a2332;--muted:#7a8694;--white:#ffffff;--border:#e0dbd0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--dark);font-family:Georgia,serif;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 60px;background:rgba(247,245,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(–border)}
+.logo{font-size:22px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(–dark)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:var(–muted);text-decoration:none;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(–ocean)}
+.nav-cta{background:var(–ocean);color:white!important;padding:10px 24px;letter-spacing:1.5px}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 60px 80px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#001a2e 0%,#004d60 40%,#006d77 70%,#83c5be 100%)}
+.hero-waves{position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(180deg,transparent,rgba(0,109,119,.4));clip-path:polygon(0 60%,5% 50%,10% 55%,15% 45%,20% 52%,25% 42%,30% 50%,35% 40%,40% 48%,45% 38%,50% 46%,55% 36%,60% 44%,65% 34%,70% 42%,75% 32%,80% 40%,85% 30%,90% 38%,95% 28%,100% 36%,100% 100%,0 100%)}
+.hero-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1px);background-size:100px 100px;opacity:.3}
+.hero-content{position:relative;z-index:2;color:white}
+.hero-eyebrow{font-family:‘Helvetica Neue’,sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(–ocean2);margin-bottom:24px;animation:fadeUp .8s ease both}
+h1{font-size:clamp(60px,8vw,110px);line-height:1.0;font-weight:400;letter-spacing:-2px;margin-bottom:24px;animation:fadeUp .8s ease .1s both}
+h1 em{font-style:italic;color:var(–ocean2)}
+.hero-sub{font-family:‘Helvetica Neue’,sans-serif;font-size:17px;color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 52px;line-height:1.8;animation:fadeUp .8s ease .2s both}
+.hero-btns{display:flex;gap:20px;justify-content:center;animation:fadeUp .8s ease .3s both}
+.btn-ocean{background:var(–ocean2);color:var(–dark);padding:16px 44px;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.btn-ocean:hover{background:white}
+.btn-ghost-w{border:1px solid rgba(255,255,255,.4);color:white;padding:16px 40px;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:border-color .3s}
+.btn-ghost-w:hover{border-color:white}
+
+/* SEARCH */
+.search-bar{background:white;margin:0 60px;margin-top:-60px;position:relative;z-index:10;box-shadow:0 20px 60px rgba(0,0,0,.1);padding:32px 40px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:24px;align-items:end;border-bottom:3px solid var(–ocean)}
+.search-field label{display:block;font-family:‘Helvetica Neue’,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(–muted);margin-bottom:8px}
+.search-field input,.search-field select{width:100%;border:none;border-bottom:1px solid var(–border);padding:10px 0;font-family:‘Helvetica Neue’,sans-serif;font-size:15px;color:var(–dark);outline:none;background:transparent;transition:border-color .3s}
+.search-field input:focus,.search-field select:focus{border-color:var(–ocean)}
+.search-field select option{background:white}
+.search-btn{background:var(–ocean);border:none;padding:14px 32px;color:white;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .3s;white-space:nowrap}
+.search-btn:hover{background:var(–dark)}
+
+/* ROOMS */
+.rooms{padding:100px 60px}
+.section-label{font-family:‘Helvetica Neue’,sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(–ocean);margin-bottom:10px}
+.section-title{font-size:clamp(36px,4vw,58px);letter-spacing:-1.5px;margin-bottom:12px;font-weight:400;line-height:1.1}
+.section-sub{font-family:‘Helvetica Neue’,sans-serif;color:var(–muted);font-size:15px;max-width:500px;line-height:1.7;margin-bottom:60px}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room-card{background:white;overflow:hidden;transition:box-shadow .3s}
+.room-card:hover{box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.room-img{height:240px;display:flex;align-items:center;justify-content:center;font-size:70px;position:relative}
+.ri1{background:linear-gradient(135deg,#001a2e,#004d60)}.ri2{background:linear-gradient(135deg,#001a1a,#003333)}.ri3{background:linear-gradient(135deg,#1a1400,#2d2000)}
+.room-badge{position:absolute;top:16px;right:16px;background:var(–ocean);color:white;font-family:‘Helvetica Neue’,sans-serif;padding:4px 14px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.room-info{padding:28px}
+.room-type{font-family:‘Helvetica Neue’,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(–ocean);margin-bottom:8px}
+.room-name{font-size:22px;margin-bottom:10px;letter-spacing:-0.3px}
+.room-features{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.rf{font-family:‘Helvetica Neue’,sans-serif;font-size:12px;color:var(–muted);display:flex;align-items:center;gap:6px}
+.room-footer{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(–border)}
+.room-price{font-size:22px;letter-spacing:-0.5px}.room-price span{font-family:‘Helvetica Neue’,sans-serif;font-size:13px;color:var(–muted);font-weight:400}
+.room-btn{background:transparent;border:1px solid var(–ocean);color:var(–ocean);padding:10px 20px;font-family:‘Helvetica Neue’,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s}
+.room-btn:hover{background:var(–ocean);color:white}
+
+/* ABOUT */
+.about{padding:100px 60px;background:var(–dark);color:white}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative}
+.about-img{aspect-ratio:4/5;background:linear-gradient(135deg,#004d60,#006d77,#83c5be);display:flex;align-items:center;justify-content:center;font-size:100px;position:relative}
+.about-img::before{content:’’;position:absolute;inset:20px;border:1px solid rgba(131,197,190,.3)}
+.about-stat{position:absolute;bottom:-20px;right:-20px;background:var(–ocean);padding:24px;text-align:center}
+.as-num{font-size:40px;font-weight:700;line-height:1}
+.as-text{font-family:‘Helvetica Neue’,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(–ocean2);margin-top:4px}
+.about-content .section-label{color:var(–ocean2)}
+.about-content .section-title{color:white;margin-bottom:20px}
+.about-text{font-family:‘Helvetica Neue’,sans-serif;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:20px}
+.about-amenities{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.amenity{display:flex;align-items:center;gap:10px;font-family:‘Helvetica Neue’,sans-serif;font-size:14px;color:rgba(255,255,255,.7)}
+.am-icon{font-size:18px}
+
+/* BOOKING */
+.booking{padding:100px 60px;background:var(–bg);position:relative}
+.booking-inner{max-width:800px;margin:0 auto;text-align:center}
+.booking-inner .section-title{margin-bottom:12px}
+.booking-sub{font-family:‘Helvetica Neue’,sans-serif;color:var(–muted);font-size:15px;max-width:500px;margin:0 auto 52px;line-height:1.7}
+.bform{background:white;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.bform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.bf-field label{display:block;font-family:‘Helvetica Neue’,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(–muted);margin-bottom:8px}
+input,select,textarea{background:var(–bg);border:1px solid var(–border);padding:14px 18px;color:var(–dark);font-family:‘Helvetica Neue’,sans-serif;font-size:14px;outline:none;transition:border-color .3s;width:100%;border-radius:0}
+input::placeholder,textarea::placeholder{color:var(–muted)}
+select option{background:white}
+input:focus,select:focus{border-color:var(–ocean)}
+textarea{height:90px;resize:none;margin-bottom:16px}
+.bf-submit{background:var(–ocean);border:none;width:100%;padding:18px;color:white;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.bf-submit:hover{background:var(–dark)}
+
+footer{padding:36px 60px;border-top:1px solid var(–border);display:flex;justify-content:space-between;align-items:center;font-family:‘Helvetica Neue’,sans-serif;font-size:13px;color:var(–muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:18px 24px}.nav-links{display:none}.hero{padding:100px 24px 100px}.search-bar{margin:0;grid-template-columns:1fr;gap:20px;padding:24px}.rooms,.about,.booking{padding:80px 24px}.rooms-grid{grid-template-columns:1fr}.about-inner{grid-template-columns:1fr}.bform-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:12px;text-align:center}}
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="logo">AZURA</div>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">Номера</a></li>
+    <li><a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)">Об отеле</a></li>
+    <li><a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="nav-cta">Забронировать</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stars"></div>
+  <div class="hero-waves"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Пятизвёздочный отель · Черноморское побережье</p>
+    <h1>Отдых,<br>который<br><em>остаётся</em><br>навсегда</h1>
+    <p class="hero-sub">Роскошный курорт на первой линии моря. Бесконечный бассейн, спа-центр и авторская кухня.</p>
+    <div class="hero-btns">
+      <a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="btn-ocean">Забронировать</a>
+      <a onclick="document.getElementById('rooms').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="btn-ghost-w">Смотреть номера</a>
+    </div>
+  </div>
+</section>
+
+<div class="search-bar reveal">
+  <div class="search-field"><label>Заезд</label><input type="date"></div>
+  <div class="search-field"><label>Выезд</label><input type="date"></div>
+  <div class="search-field"><label>Гостей</label><select><option>1 гость</option><option>2 гостя</option><option>3 гостя</option><option>4+ гостей</option></select></div>
+  <div class="search-field"><label>Тип номера</label><select><option>Любой</option><option>Стандарт</option><option>Делюкс</option><option>Люкс</option></select></div>
+  <button class="search-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Найти →</button>
+</div>
+
+<section class="rooms" id="rooms">
+  <p class="section-label reveal">Размещение</p>
+  <h2 class="section-title reveal">Номера &<br><em>Апартаменты</em></h2>
+  <p class="section-sub reveal">Каждый номер — это история о комфорте и эстетике. Вид на море, премиальное постельное бельё.</p>
+<div class="rooms-grid reveal">
+    <div class="room-card">
+      <div class="room-img ri1">🛏️<span class="room-badge">Популярный</span></div>
+      <div class="room-info">
+        <div class="room-type">Стандарт</div>
+        <div class="room-name">Морской номер</div>
+        <div class="room-features"><span class="rf">👥 2 гостя</span><span class="rf">📐 32 м²</span><span class="rf">🌊 Вид на море</span></div>
+        <div class="room-footer"><div class="room-price">8 900 ₽<span>/ночь</span></div><a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="room-btn">Забронировать</a></div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img ri2">🛏️<span class="room-badge">Хит сезона</span></div>
+      <div class="room-info">
+        <div class="room-type">Делюкс</div>
+        <div class="room-name">Делюкс с террасой</div>
+        <div class="room-features"><span class="rf">👥 2 гостя</span><span class="rf">📐 48 м²</span><span class="rf">🏊 Бассейн</span></div>
+        <div class="room-footer"><div class="room-price">14 500 ₽<span>/ночь</span></div><a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="room-btn">Забронировать</a></div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img ri3">🛏️</div>
+      <div class="room-info">
+        <div class="room-type">Люкс</div>
+        <div class="room-name">Президентский люкс</div>
+        <div class="room-features"><span class="rf">👥 4 гостя</span><span class="rf">📐 120 м²</span><span class="rf">🌅 Панорама</span></div>
+        <div class="room-footer"><div class="room-price">38 000 ₽<span>/ночь</span></div><a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'});return false" href="javascript:void(0)" class="room-btn">Забронировать</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-img">🏖️</div>
+      <div class="about-stat"><div class="as-num">★ 5</div><div class="as-text">звёзд</div></div>
+    </div>
+    <div class="about-content reveal">
+      <p class="section-label">Об отеле</p>
+      <h2 class="section-title">Добро пожаловать<br>в <em>AZURA</em></h2>
+      <p class="about-text">Отель AZURA расположен на первой линии Черноморского побережья. Мы открылись в 2010 году и с тех пор принимаем гостей со всего мира.</p>
+      <p class="about-text">Наш курорт предлагает всё необходимое для незабываемого отдыха — от бесконечного бассейна до спа-центра с авторскими программами.</p>
+      <div class="about-amenities">
+        <div class="amenity"><span class="am-icon">🏊</span>Бесконечный бассейн</div>
+        <div class="amenity"><span class="am-icon">💆</span>SPA & Wellness</div>
+        <div class="amenity"><span class="am-icon">🍽️</span>Ресторан на берегу</div>
+        <div class="amenity"><span class="am-icon">🏋️</span>Фитнес-центр</div>
+        <div class="amenity"><span class="am-icon">🎾</span>Теннисный корт</div>
+        <div class="amenity"><span class="am-icon">🚗</span>Трансфер из аэропорта</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <p class="section-label reveal">Бронирование</p>
+    <h2 class="section-title reveal">Забронируйте<br><em>ваш отдых</em></h2>
+    <p class="booking-sub reveal">Гарантия лучшей цены при прямом бронировании. Бесплатная отмена за 48 часов.</p>
+    <div class="bform reveal">
+      <div class="bform-grid">
+        <div class="bf-field"><label>Имя</label><input type="text" placeholder="Ваше имя"></div>
+        <div class="bf-field"><label>Телефон / Telegram</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+        <div class="bf-field"><label>Дата заезда</label><input type="date"></div>
+        <div class="bf-field"><label>Дата выезда</label><input type="date"></div>
+<div class="bf-field"><label>Тип номера</label><select><option disabled selected>Выберите</option><option>Морской номер</option><option>Делюкс с террасой</option><option>Президентский люкс</option></select></div>
+        <div class="bf-field"><label>Количество гостей</label><select><option disabled selected>Выберите</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>
+      </div>
+      <textarea placeholder="Пожелания: аллергии, особые запросы, поводы..."></textarea>
+      <button class="bf-submit" onclick="sendFormTg(event,'🏖️ Отель — AZURA',this)">Забронировать номер</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="letter-spacing:4px;font-size:18px">AZURA</div>
+  <span>© 2024 AZURA Resort & Hotel</span>
+  <span>Черноморское побережье · Круглый год</span>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target)}})},{threshold:.1});
+reveals.forEach(el=>obs.observe(el));
+async function sendToTelegram(data){const token="8742462269:AAEyq017w1njFg1k2jkh5-gqABXcejf5XFA";const chatId="7938134233";const text=Object.entries(data).map(([k,v])=>"<b>"+k+":</b> "+v).join("\n");await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chatId,text:text,parse_mode:"HTML"})});}
+async function sendFormTg(e,siteName,btn){e.preventDefault();const form=btn.closest("form")||btn.parentElement;const inputs=form.querySelectorAll("input,select,textarea");const data={"Сайт":siteName};inputs.forEach(inp=>{if(inp.value)data[inp.placeholder||inp.name||"Поле"]=inp.value;});const orig=btn.textContent;btn.textContent="⏳ Отправка...";try{await sendToTelegram(data);btn.textContent="✓ Заявка принята!";form.reset();setTimeout(()=>btn.textContent=orig,3000);}catch(err){btn.textContent="❌ Ошибка";setTimeout(()=>btn.textContent=orig,3000);}}
+</script>
+
+</body>
+</html>
